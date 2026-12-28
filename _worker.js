@@ -3480,6 +3480,8 @@ function isValidVpnGateNode(node) {
     for (const field of ["ca", "cert", "key"]) {
         if (typeof node[field] !== "string" || !node[field]) return false;
     }
+    // 部分 mihomo 内核不认 tls-crypt / tls-crypt-v2 字段，会整份配置拒绝加载；直接丢弃这类落地节点
+    if (node.tlsKind === "tls-crypt" || node.tlsKind === "tls-crypt-v2") return false;
     return true;
 }
 
