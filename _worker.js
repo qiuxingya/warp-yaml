@@ -3471,8 +3471,6 @@ function buildVpnGatePool(csvText) {
  * @returns {boolean}
  */
 function isValidVpnGateNode(node) {
-    // 客户端内核不支持 OpenVPN 落地节点字段，整份配置会被拒；停用全部落地节点，只下发 WARP
-    return false;
     if (!node || typeof node !== "object") return false;
     if (typeof node.name !== "string" || !node.name) return false;
     // 当前展示命名（带空格）或旧版纯代码命名（迁移兼容），两者都不匹配才丢弃
